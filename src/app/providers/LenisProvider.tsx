@@ -14,7 +14,6 @@ export default function LenisProvider({ children }: { children: React.ReactNode 
     useEffect(() => {
         const lenisInstance = new Lenis({
             duration: 1.2,
-            smooth: true,
             wheelMultiplier: 1,
         });
 
