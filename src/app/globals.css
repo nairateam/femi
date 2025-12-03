@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --text-gradient: linear-gradient(126.06deg, #006600 28.93%, #1F1FFF 117.03%);
+  --gradient-bg: linear-gradient(126.06deg,
+      rgba(0, 102, 0, 0.2) 28.93%,
+      rgba(0, 0, 204, 0.2) 117.03%);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-mono: var(--font-geist-mono);
+  --font-syne: var(--font-syne);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0C0D0D;
+    --foreground: #ededed;
+  }
+}
+
+/* ✅ Manual toggle support */
+.dark {
+  --background: #0C0D0D;
+  --foreground: #ededed;
+}
+
+body {
+  background: var(--background);
+  background-image: url('/main-bg.svg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  color: var(--foreground);
+  font-family: var(--font-syne), sans-serif;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.gradient-text {
+  background: var(--text-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Utils */
+
+@utility bg-gradient-bg {
+  background: var(--gradient-bg);
+}
+
+/* Animations */
+@keyframes headerFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-40px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-headerFadeIn {
+  animation: headerFadeIn 0.8s ease-out forwards;
+  animation-delay: 0.8s;
+}
+
+/* True bottom-to-top scroll effect for homepage preview image */
+
+.project-preview-scroll {
+  transition: transform 20s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateY(100%);
+}
+
+.group:hover .project-preview-scroll {
+  transform: translateY(0);
+}
+
+/* Project homepage preview top-to-bottom scroll-in animation */
+.project-preview-animate-bottom {
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateY(100%);
+}
+
+.group:hover .project-preview-animate-bottom {
+  transform: translateY(0);
+}
+
+/* Project homepage preview scroll-in animation */
+.project-preview-animate {
+  transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateY(100%);
+}
+
+.group:hover .project-preview-animate {
+  transform: translateY(0);
+}
